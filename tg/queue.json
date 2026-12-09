@@ -113,6 +113,11 @@
    "title": "ملف البداية",
    "doc": "course/ibrahimtech-starter.xlsx",
    "text": "📥 ملف البداية: بيانات-المحل-خام\nافتحه واحفظ نسخة منه، واشتغل عليها مع الدروس 💚"
+  },
+  {
+   "key": "course-yt-links",
+   "title": "روابط يوتيوب الدورة",
+   "text": "▶️ الدورة على يوتيوب\n\n🎬 المقدمة: https://youtu.be/ypePaE8dAjE\n📚 قائمة الدورة كاملة (كل يوم درس جديد): https://youtube.com/playlist?list=PLW8-Q2fHJPW8\n\nفعّل الجرس 🔔 عشان يوصلك كل درس"
   }
  ],
  "run": 11,
