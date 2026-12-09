@@ -35,7 +35,8 @@
   "course-l1": 36,
   "course-starter": 37,
   "course-yt-links": 38,
-  "course-yt-l1": 39
+  "course-yt-l1": 39,
+  "course-index-l1": 40
  },
  "chats": [
   {
@@ -56,8 +57,8 @@
  ],
  "errors": [],
  "bot_ok": true,
- "last_run": "2026-12-09 01:01:56",
- "updates_seen": 3,
+ "last_run": "2026-12-09 01:23:07",
+ "updates_seen": 1,
  "deleted": {
   "10": true
  },
