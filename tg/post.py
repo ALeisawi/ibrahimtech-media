@@ -17,7 +17,8 @@ def call(method, fields=None, files=None):
         for k, v in (fields or {}).items():
             body += f'--{b}\r\nContent-Disposition: form-data; name="{k}"\r\n\r\n{v}\r\n'.encode()
         for k, path in files.items():
-            body += f'--{b}\r\nContent-Disposition: form-data; name="{k}"; filename="{os.path.basename(path)}"\r\nContent-Type: video/mp4\r\n\r\n'.encode()
+            ct = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" if path.endswith(".xlsx") else "video/mp4"
+            body += f'--{b}\r\nContent-Disposition: form-data; name="{k}"; filename="{os.path.basename(path)}"\r\nContent-Type: {ct}\r\n\r\n'.encode()
             body += open(path, "rb").read() + b"\r\n"
         body += f"--{b}--\r\n".encode()
         req = urllib.request.Request(API + method, data=body, headers={"Content-Type": f"multipart/form-data; boundary={b}"})
@@ -60,8 +61,10 @@ if chat:
         if it["key"] in S["done"] or sent >= limit:
             continue
         try:
-          if it.get("video"):
-            r = call("sendVideo", {"chat_id": chat, "caption": it["text"], "width": 1080, "height": 1920, "supports_streaming": "true"}, {"video": it["video"]})
+          if it.get("doc"):
+            r = call("sendDocument", {"chat_id": chat, "caption": it["text"]}, {"document": it["doc"]})
+          elif it.get("video"):
+            r = call("sendVideo", {"chat_id": chat, "caption": it["text"], "width": it.get("w", 1080), "height": it.get("h", 1920), "supports_streaming": "true"}, {"video": it["video"]})
           else:
             r = call("sendMessage", {"chat_id": chat, "text": it["text"], "disable_web_page_preview": True})
         except Exception as ex:
