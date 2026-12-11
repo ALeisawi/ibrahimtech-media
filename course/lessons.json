@@ -1,5 +1,71 @@
-{"playlist":"https://youtube.com/playlist?list=PLW8-Q2fHJPW8",
- "lessons":[
-  {"n":0,"title":"المقدمة","yt":"https://youtu.be/ypePaE8dAjE"},
-  {"n":1,"title":"تنظيف البيانات قبل أي داشبورد","yt":"https://youtu.be/6uPfz-Td5WI"}
- ]}
+{
+ "playlist": "https://youtube.com/playlist?list=PLW8-Q2fHJPW8",
+ "lessons": [
+  {
+   "n": 0,
+   "title": "المقدمة",
+   "yt": "https://youtu.be/ypePaE8dAjE",
+   "pub": "2026-12-09"
+  },
+  {
+   "n": 1,
+   "title": "تنظيف البيانات قبل أي داشبورد",
+   "yt": "https://youtu.be/6uPfz-Td5WI",
+   "pub": "2026-12-09"
+  },
+  {
+   "n": 2,
+   "title": "الأعمدة المحسوبة وشيت الأهداف",
+   "yt": "https://youtu.be/LusqcjnH2NE",
+   "pub": "2026-12-11"
+  },
+  {
+   "n": 3,
+   "title": "شيت الحسابات بـ SUMIFS و COUNTIFS",
+   "yt": "https://youtu.be/42QNPlbCKrE",
+   "pub": "2026-12-12"
+  },
+  {
+   "n": 4,
+   "title": "قائمة اختيار الفترة (Data Validation و MATCH)",
+   "yt": "https://youtu.be/7nJ3RQbEip0",
+   "pub": "2026-12-13"
+  },
+  {
+   "n": 5,
+   "title": "مؤشرات الأداء ومقارنة الشهر السابق",
+   "yt": "https://youtu.be/Pkn4Mfqp0yg",
+   "pub": "2026-12-14"
+  },
+  {
+   "n": 6,
+   "title": "لوحة الرسم وتصميم الداشبورد",
+   "yt": "https://youtu.be/Hq32FagNjPk",
+   "pub": "2026-12-15"
+  },
+  {
+   "n": 7,
+   "title": "رسم الشلال (Waterfall)",
+   "yt": "https://youtu.be/rw95OzakPoA",
+   "pub": "2026-12-16"
+  },
+  {
+   "n": 8,
+   "title": "رسم نصف الدائرة (Doughnut)",
+   "yt": "https://youtu.be/xa6MJlfeQ0E",
+   "pub": "2026-12-17"
+  },
+  {
+   "n": 9,
+   "title": "الكروت والأرقام اللي تتغير لحالها",
+   "yt": "https://youtu.be/BOgA9-nDUUM",
+   "pub": "2026-12-18"
+  },
+  {
+   "n": 10,
+   "title": "اللمسات الأخيرة (الدرس الأخير)",
+   "yt": "https://youtu.be/xOcxKrf-mmw",
+   "pub": "2026-12-19"
+  }
+ ]
+}
