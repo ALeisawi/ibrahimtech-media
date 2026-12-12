@@ -146,6 +146,16 @@
    "key": "course-index-l2",
    "title": "قائمة الدروس",
    "text": "📚 دروس دورة الداشبورد كاملة:\n🎬 المقدمة: https://youtu.be/ypePaE8dAjE\n1️⃣ تنظيف البيانات قبل أي داشبورد: https://youtu.be/6uPfz-Td5WI\n2️⃣ الأعمدة المحسوبة وشيت الأهداف: https://youtu.be/LusqcjnH2NE\n\n▶️ القائمة على يوتيوب: https://youtube.com/playlist?list=PLW8-Q2fHJPW8\n📅 درس جديد كل يوم"
+  },
+  {
+   "key": "course-yt-l3",
+   "title": "رابط الدرس 3 يوتيوب",
+   "text": "▶️ الدرس 3 على يوتيوب: شيت الحسابات بـ SUMIFS و COUNTIFS\nhttps://youtu.be/42QNPlbCKrE\n\nوش بتتعلم:\n• تسوي شيت حسابات مستقل يغذّي الداشبورد\n• تجمع المبيعات حسب الشهر والفرع بـ (SUMIFS)\n• تعد الفواتير بشروط بـ (COUNTIFS)\n\n📚 قائمة الدورة: https://youtube.com/playlist?list=PLW8-Q2fHJPW8"
+  },
+  {
+   "key": "course-index-l3",
+   "title": "فهرس الدورة بعد الدرس 3",
+   "text": "📚 دروس دورة الداشبورد كاملة:\n🎬 المقدمة: https://youtu.be/ypePaE8dAjE\n1️⃣ تنظيف البيانات قبل أي داشبورد: https://youtu.be/6uPfz-Td5WI\n2️⃣ الأعمدة المحسوبة وشيت الأهداف: https://youtu.be/LusqcjnH2NE\n3️⃣ شيت الحسابات بـ SUMIFS و COUNTIFS: https://youtu.be/42QNPlbCKrE\n\n▶️ القائمة على يوتيوب: https://youtube.com/playlist?list=PLW8-Q2fHJPW8\n📅 درس جديد كل يوم"
   }
  ],
  "run": 11,
