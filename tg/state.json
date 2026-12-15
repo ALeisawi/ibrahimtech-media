@@ -45,7 +45,9 @@
   "course-yt-l4": 54,
   "course-index-l4": 55,
   "course-yt-l5": 56,
-  "course-index-l5": 57
+  "course-index-l5": 57,
+  "course-yt-l6": 58,
+  "course-index-l6": 59
  },
  "chats": [
   {
@@ -71,7 +73,7 @@
   }
  ],
  "bot_ok": true,
- "last_run": "2026-12-14 09:10:22",
+ "last_run": "2026-12-15 09:06:48",
  "updates_seen": 0,
  "deleted": {
   "10": true
