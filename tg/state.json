@@ -55,7 +55,9 @@
   "course-yt-l9": 71,
   "course-index-l9": 72,
   "course-yt-l10": 79,
-  "course-index-l10": 80
+  "course-index-l10": 80,
+  "course-starter-2": 88,
+  "course-index-full-2": 89
  },
  "chats": [
   {
@@ -81,8 +83,8 @@
   }
  ],
  "bot_ok": true,
- "last_run": "2026-12-19 09:06:29",
- "updates_seen": 4,
+ "last_run": "2026-12-21 14:54:54",
+ "updates_seen": 0,
  "deleted": {
   "10": true
  },
