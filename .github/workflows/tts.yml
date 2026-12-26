@@ -1,0 +1,22 @@
+name: Voice (ElevenLabs)
+on:
+  push:
+    paths: ['tts/jobs/**']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: tts
+jobs:
+  tts:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tts/run.py 2>&1 | sed "s|$ELEVENLABS_API_KEY|***|g" | tee tts/last_error.txt
+        env:
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+      - run: |
+          git config user.name "ibrahimtech-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add tts/out tts/last_log.txt tts/last_error.txt
+          git commit -m "tts output [skip ci]" || exit 0
+          git pull --rebase && git push
