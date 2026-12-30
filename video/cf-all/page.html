@@ -1,0 +1,105 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:540px;height:960px;overflow:hidden;background:#0b1220;font-family:Cairo,sans-serif;color:#fff;direction:rtl}
+.abs{position:absolute}.sc{position:absolute;inset:0;opacity:0}
+.badge{left:18px;top:22px;direction:ltr;background:#0B1F4B;border:2px solid #21C063;border-radius:10px;padding:2px 12px;font-weight:800;font-size:17px;z-index:5}
+.badge b{color:#7DFAA6}
+.card{background:#0B1F4B;border:3px solid #21C063;border-radius:20px;text-align:center}
+.topic{left:120px;right:120px;top:120px;padding:6px 0;font-size:40px;font-weight:900}
+.topic span{font-family:Montserrat,sans-serif;color:#7DFAA6}
+.h1{left:20px;right:20px;text-align:center;font-weight:900;line-height:1.25}
+.en{color:#7DFAA6;unicode-bidi:isolate;direction:ltr;display:inline-block}
+.title{left:40px;right:40px;top:150px;padding:8px 0 10px;font-size:34px;font-weight:900}
+.title small{display:block;font-size:21px;color:#7DFAA6;font-weight:700;margin-top:-4px;direction:ltr}
+.num{display:inline-block;background:#21C063;color:#0B1F4B;border-radius:50%;width:44px;height:44px;line-height:44px;margin-left:8px;font-size:28px}
+.sheet{background:#fff;border-radius:12px;overflow:hidden;color:#111;box-shadow:0 10px 30px #0008}
+table{border-collapse:collapse;width:100%;direction:rtl}
+td,th{border:1px solid #cfd6d2;height:56px;text-align:center;font-size:26px;white-space:nowrap;position:relative}
+th{background:#21a366;color:#fff;font-size:21px;height:42px}
+td.v{font-family:"Liberation Mono",Cairo;direction:ltr}
+.bar{position:absolute;left:6px;top:9px;bottom:9px;border-radius:4px;background:linear-gradient(90deg,#21C063,#9be8b9)}
+.v .nv{position:relative}
+.ic{position:absolute;left:14px;top:8px;font-size:28px}
+.rk{position:absolute;left:8px;top:12px;background:#0e7a46;color:#fff;border-radius:8px;font-size:16px;padding:0 6px;font-family:Cairo}
+.chip{background:#0B1F4B;border:2px solid #7DFAA6;border-radius:14px;padding:6px 16px;font-size:24px;font-weight:800;text-align:center}
+.path{left:60px;right:60px;top:790px;font-size:20px;color:#cfe;border-color:#3b5a8f}
+.mo td{font-family:Montserrat,Cairo;font-size:22px;height:52px}
+.dd{border:3px solid #21a366;background:#fff;color:#111;border-radius:8px;font-family:Montserrat;font-size:28px;font-weight:700;padding:4px 14px;direction:ltr;display:flex;justify-content:space-between;align-items:center}
+.fx{background:#fff;color:#111;border-radius:8px;font-family:"Liberation Mono";font-size:27px;padding:8px 14px;direction:ltr;border:3px solid #21C063}
+</style></head><body>
+<div class="abs badge">Excel <b>إكسل</b></div>
+
+<div class="sc" id="hook">
+  <div class="abs card topic">إكسل <span>EXCEL</span></div>
+  <div class="abs h1" style="top:225px;font-size:44px">إكسل يلوّن بنفسه؟ 🎨</div>
+  <div class="abs chip" id="hchip" style="left:80px;right:80px;top:300px">٧ أنواع تنسيق شرطي 🎯</div>
+</div>
+
+<div class="sc" id="rules">
+  <div class="abs card title" id="rt"></div>
+</div>
+<div class="abs sheet" id="tbl" style="left:70px;right:70px;top:380px;opacity:0">
+  <table><tr><th>الاسم</th><th>المبيعات</th></tr>
+  <tbody id="rows"></tbody></table>
+</div>
+<div class="abs chip path" id="path" style="opacity:0">الصفحة الرئيسية ← تنسيق شرطي <span class="en">(Home → Conditional Formatting)</span></div>
+
+<div class="sc" id="s7">
+  <div class="abs card title"><span class="num">٧</span>المعادلة<small>Use a formula</small></div>
+  <div class="abs" style="left:70px;right:70px;top:290px;font-size:22px;font-weight:800;text-align:center">اختر الشهر 👇</div>
+  <div class="abs dd" id="dd" style="left:170px;right:170px;top:330px"><span id="ddv">jan</span><span style="font-size:18px">▼</span></div>
+  <div class="abs sheet" style="left:30px;right:30px;top:420px"><table class="mo" style="direction:ltr"><tr id="mo"></tr></table></div>
+  <div class="abs fx" id="fx7" style="left:90px;right:90px;top:520px;text-align:center">=E3=$C$3</div>
+  <div class="abs chip" id="c7" style="left:90px;right:90px;top:610px">يتلوّن لحاله ✓</div>
+</div>
+
+<div class="sc" id="s8">
+  <div class="abs card" id="askc" style="left:40px;right:40px;top:330px;padding:30px 10px;font-size:40px;font-weight:900;line-height:1.4">وش أكثر واحد<br>تستخدمه؟ 💬</div>
+  <div class="abs" id="askt" style="left:0;right:0;top:530px;text-align:center;font-size:28px;color:#7DFAA6;font-weight:800">اكتب رقمه في التعليقات 👇</div>
+</div>
+
+<script>
+window.C=__CUES__;window.DUR=C.fin+0.12;
+const $=id=>document.getElementById(id);
+const cl=x=>Math.max(0,Math.min(1,x)),E=x=>1-Math.pow(1-cl(x),3),k=(t,a,d=.35)=>E((t-a)/d);
+function st(el,o,y=0,s=1){el=typeof el==='string'?$(el):el;el.style.opacity=o;el.style.transform=`translateY(${y}px) scale(${s})`}
+function pop(el,t,a,d=.3){const p=k(t,a,d);st(el,p,0,.7+.3*p+.08*Math.sin(Math.PI*p))}
+function rise(el,t,a,d=.35){const p=k(t,a,d);st(el,p,(1-p)*40)}
+const N=['سارة','خالد','نورة','خالد','فهد','نورة'],V=[1250,430,980,2100,760,1530];
+$('rows').innerHTML=N.map((n,i)=>`<tr><td class="n">${n}</td><td class="v"><span class="nv">${V[i].toLocaleString('en')}</span></td></tr>`).join('');
+const MO=['jan','feb','mar','apr','may','jun'];$('mo').innerHTML=MO.map(m=>`<td>${m}</td>`).join('');
+const T=[['تمييز الخلايا','Highlight Cells Rules'],['الأعلى والأقل','Top / Bottom Rules'],['أشرطة البيانات','Data Bars'],['تدرج الألوان','Color Scales'],['الأيقونات','Icon Sets'],['القيم المكررة','Duplicate Values']];
+const AR='١٢٣٤٥٦٧';
+function scale(v){const p=(v-430)/(2100-430);const a=p<.5?[248,105,107]:[255,235,132],b=p<.5?[255,235,132]:[99,190,123],q=p<.5?p*2:(p-.5)*2;return `rgb(${a.map((x,i)=>Math.round(x+(b[i]-x)*q)).join(',')})`}
+function paint(r,p){ // r: rule index 0..5, p: 0..1 reveal
+  const vs=[...document.querySelectorAll('#rows .v')],ns=[...document.querySelectorAll('#rows .n')];
+  vs.forEach((c,i)=>{c.style.background='';c.style.color='#111';c.style.fontWeight=400;c.querySelectorAll('.bar,.ic,.rk').forEach(x=>x.remove())});
+  ns.forEach(c=>{c.style.background='';c.style.color='#111';c.style.fontWeight=400});
+  const on=i=>p>=(i+1)/7;
+  vs.forEach((c,i)=>{const v=V[i];if(!on(i))return;
+    if(r===0&&v>1000){c.style.background='#ffd6d6';c.style.color='#c00';c.style.fontWeight=700}
+    if(r===1){const rank=[...V].sort((a,b)=>b-a).indexOf(v);if(rank<3){c.style.background='#c9f2d8';c.style.color='#0e7a46';c.style.fontWeight=700;c.insertAdjacentHTML('afterbegin',`<span class="rk">#${rank+1}</span>`)}}
+    if(r===2){c.insertAdjacentHTML('afterbegin',`<span class="bar" style="width:${(v/2100*92).toFixed(0)}%"></span>`)}
+    if(r===3){c.style.background=scale(v)}
+    if(r===4){const ic=v>=1500?['▲','#17a34a']:v>=800?['◆','#d4a20a']:['▼','#dc2626'];c.insertAdjacentHTML('afterbegin',`<span class="ic" style="color:${ic[1]}">${ic[0]}</span>`)}
+  });
+  if(r===5)ns.forEach((c,i)=>{if(on(i)&&N.filter(x=>x===N[i]).length>1){c.style.background='#ffe2b8';c.style.color='#9a4a00';c.style.fontWeight=800}});
+}
+const S=['s1','s2','s3','s4','s5','s6'];
+function render(t){
+  ['hook','rules','s7','s8'].forEach(id=>$(id).style.opacity=0);$('tbl').style.opacity=0;$('path').style.opacity=0;
+  if(t<C.s1||t>=C.loop){const lt=t>=C.loop?0.1+(t-C.loop):t;$('hook').style.opacity=1;
+    // hook table: show all-in-one preview (color scale)
+    $('tbl').style.opacity=1;st('tbl',1);paint(3,1);
+    st('hchip',t>=C.loop?0:k(lt,C.all-0.1),0);return}
+  if(t<C.s7){let r=0;S.forEach((s,i)=>{if(t>=C[s])r=i});const a=C[S[r]];
+    $('rules').style.opacity=1;$('rt').innerHTML=`<span class="num">${AR[r]}</span>${T[r][0]}<small>${T[r][1]}</small>`;
+    pop('rt',t,a-.05,.25);st('tbl',1);paint(r,cl((t-a-.5)/1.2));st('path',r===0?k(t,a+.8):1);return}
+  if(t<C.ask){$('s7').style.opacity=1;const a=C.s7;
+    const m=t>=C.pick+.4?'mar':'jan';$('ddv').textContent=m;
+    document.querySelectorAll('#mo td').forEach(c=>{const h=c.textContent===m&&t>=C.pick;c.style.background=h?'#21C063':'';c.style.color=h?'#fff':'#111';c.style.fontWeight=h?800:400});
+    pop('dd',t,a+.3);rise('fx7',t,a+.7);pop('c7',t,C.pick+.6);return}
+  $('s8').style.opacity=1;pop('askc',t,C.ask);rise('askt',t,C.ask+.6);
+}
+window.render=render;render(0.1);
+</script></body></html>
