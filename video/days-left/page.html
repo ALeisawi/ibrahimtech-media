@@ -1,0 +1,73 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:540px;height:960px;overflow:hidden;background:#0b1220;font-family:Cairo,sans-serif;color:#fff;direction:rtl}
+.abs{position:absolute}.sc{position:absolute;inset:0;opacity:0}
+.badge{left:18px;top:22px;direction:ltr;background:#0B1F4B;border:2px solid #21C063;border-radius:10px;padding:2px 12px;font-weight:800;font-size:17px;z-index:5}
+.badge b{color:#7DFAA6}
+.card{background:#0B1F4B;border:3px solid #21C063;border-radius:20px;text-align:center}
+.topic{left:120px;right:120px;top:120px;padding:6px 0;font-size:40px;font-weight:900}
+.topic span{font-family:Montserrat,sans-serif;color:#7DFAA6}
+.h1{left:20px;right:20px;text-align:center;font-weight:900;line-height:1.25}
+.en{color:#7DFAA6;unicode-bidi:isolate;direction:ltr;display:inline-block}
+.sheet{background:#fff;border-radius:12px;overflow:hidden;color:#111;box-shadow:0 10px 30px #0008}
+.fbar{display:flex;align-items:center;height:48px;border-bottom:2px solid #ddd;font-family:"Liberation Mono",Cairo;font-size:24px;direction:ltr}
+.fbar i{font-style:italic;color:#666;width:54px;text-align:center;border-right:2px solid #ddd;font-family:serif}
+.fbar span{padding:0 12px;color:#0e7a46;font-weight:700}
+table{border-collapse:collapse;width:100%;direction:rtl}
+td,th{border:1px solid #cfd6d2;height:58px;text-align:center;font-size:24px;white-space:nowrap}
+th{background:#21a366;color:#fff;font-size:20px;height:42px}
+td.d,td.r{font-family:"Liberation Mono",Cairo;direction:ltr}
+td.r{font-size:30px;font-weight:700}
+.chip{background:#0B1F4B;border:2px solid #7DFAA6;border-radius:14px;padding:6px 16px;font-size:24px;font-weight:800;text-align:center}
+</style></head><body>
+<div class="abs badge">Excel <b>إكسل</b></div>
+<div class="sc" id="hook">
+  <div class="abs card topic">إكسل <span>EXCEL</span></div>
+  <div class="abs h1" style="top:225px;font-size:42px">كم يوم باقي على إجازتك؟</div>
+</div>
+<div class="abs sheet" id="sh" style="left:30px;right:30px;top:330px">
+  <div class="fbar"><i>fx</i><span id="fx"></span></div>
+  <table><tr><th>الموعد</th><th>التاريخ</th><th>باقي (يوم)</th></tr>
+  <tr><td>الإجازة 🏖️</td><td class="d">2027/01/15</td><td class="r">15</td></tr>
+  <tr><td>الراتب 💰</td><td class="d">2027/01/27</td><td class="r">27</td></tr>
+  <tr><td>تسليم المشروع 📁</td><td class="d">2027/02/01</td><td class="r">32</td></tr></table>
+</div>
+<div class="abs chip" id="ctoday" style="left:50px;right:50px;top:620px;font-size:26px"><span class="en" style="color:#fff">TODAY()</span> = تاريخ اليوم <span class="en">2026/12/31</span></div>
+<div class="abs chip" id="cupd" style="left:90px;right:90px;top:690px">تتحدّث كل ما فتحت الملف 🔄</div>
+<div class="abs chip" id="cbad" style="left:60px;right:60px;top:620px;border-color:#ff6b6b">طلع تاريخ بدل رقم؟ 🤔</div>
+<div class="abs chip" id="cgen" style="left:60px;right:60px;top:690px">تنسيق الخلية: عام <span class="en">(General)</span> ✓</div>
+<div class="sc" id="ask">
+  <div class="abs card" id="askc" style="left:40px;right:40px;top:330px;padding:30px 10px;font-size:40px;font-weight:900;line-height:1.4">وش الموعد اللي<br>تنتظره؟ ⏳</div>
+  <div class="abs" id="askt" style="left:0;right:0;top:530px;text-align:center;font-size:28px;color:#7DFAA6;font-weight:800">اكتبه لي في التعليقات 👇</div>
+</div>
+<script>
+window.C=__CUES__;window.DUR=C.fin+0.12;
+const $=id=>document.getElementById(id);
+const cl=x=>Math.max(0,Math.min(1,x)),E=x=>1-Math.pow(1-cl(x),3),k=(t,a,d=.35)=>E((t-a)/d);
+function st(el,o,y=0,s=1){el=typeof el==='string'?$(el):el;el.style.opacity=o;el.style.transform=`translateY(${y}px) scale(${s})`}
+function pop(el,t,a,d=.3){const p=k(t,a,d);st(el,p,0,.7+.3*p+.08*Math.sin(Math.PI*p))}
+const R=[15,27,32],SER=['1900/01/15','1900/01/27','1900/02/01'];
+function render(t){
+  const hook=t<C.s1||t>=C.loop, ask=t>=C.ask&&t<C.loop;
+  $('hook').style.opacity=hook?1:0;$('ask').style.opacity=ask?1:0;
+  ['ctoday','cupd','cbad','cgen'].forEach(i=>$(i).style.opacity=0);
+  st('sh',ask?0:1, hook?40:0);
+  const ds=[...document.querySelectorAll('td.d')],rs=[...document.querySelectorAll('td.r')];
+  if(hook){$('fx').textContent='=B2-TODAY()';ds.forEach(d=>d.style.opacity=1);rs.forEach((r,i)=>{r.textContent=R[i];r.style.background='#c9f2d8';r.style.color='#0e7a46'});return}
+  // write dates
+  ds.forEach((d,i)=>{d.style.opacity=t>=C.write+.3+i*.25?1:0;d.style.background=t>=C.write&&t<C.eq?'#eef9f2':''});
+  const f='=B2-TODAY()';let fx='';
+  if(t>=C.eq){fx=f.slice(0,Math.round(cl((t-C.eq)/1.6)*f.length))}
+  $('fx').textContent=fx;
+  rs.forEach((r,i)=>{const on=t>=C.today+i*.2;
+    let txt=on?String(R[i]):'',bg='',col='#111';
+    if(t>=C.res&&t<C.bad){bg='#c9f2d8';col='#0e7a46'}
+    if(t>=C.bad&&t<C.gen){txt=SER[i];bg='#ffd6d6';col='#c00'}
+    if(t>=C.gen){txt=String(R[i]);bg='#c9f2d8';col='#0e7a46'}
+    r.textContent=txt;r.style.background=bg;r.style.color=col;r.style.fontSize=(t>=C.bad&&t<C.gen)?'21px':'30px'});
+  if(t>=C.today&&t<C.bad){pop('ctoday',t,C.today+.2);if(t>=C.upd)pop('cupd',t,C.upd)}
+  if(t>=C.bad&&t<C.ask){pop('cbad',t,C.bad);if(t>=C.gen)pop('cgen',t,C.gen)}
+  if(ask){pop('askc',t,C.ask);st('askt',k(t,C.ask+.5),0)}
+}
+window.render=render;render(0.1);
+</script></body></html>
