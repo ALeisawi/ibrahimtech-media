@@ -1,0 +1,77 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:540px;height:960px;overflow:hidden;background:#0b1220;font-family:Cairo,sans-serif;color:#fff;direction:rtl}
+.abs{position:absolute}.sc{position:absolute;inset:0;opacity:0}
+.card{background:#0B1F4B;border:3px solid #21C063;border-radius:20px;text-align:center}
+.chip{background:#0B1F4B;border:2px solid #7DFAA6;border-radius:14px;padding:6px 10px;font-size:22px;font-weight:800;text-align:center}
+.brand{left:0;right:0;top:26px;display:flex;justify-content:center;align-items:center;gap:10px;font-weight:900;font-size:24px;z-index:5}
+.brand img{width:42px;height:42px;border-radius:50%;background:#fff}
+.brand span{color:#21C063}
+#cnt{left:200px;right:200px;top:86px;font-size:18px;padding:0 6px;z-index:5}
+.pname{left:16px;right:16px;top:128px;text-align:center;font-size:46px;font-weight:900;line-height:1.15}
+.ptag{left:16px;right:16px;top:190px;text-align:center;font-size:22px;color:#cfe6ff;font-weight:700}
+.dash{left:22px;right:22px;top:248px;height:392px;border-radius:16px;overflow:hidden;border:3px solid #21C063;box-shadow:0 14px 40px #000b;background:#0a1630}
+.dash img{width:100%;display:block;transform-origin:50% 30%}
+.feats{left:22px;right:22px;top:662px;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.feats .chip{font-size:19px;white-space:nowrap;padding:6px 4px}
+.demo{left:0;right:0;top:880px;text-align:center;font-size:14px;color:#8aa0c0}
+</style></head><body>
+<div class="abs brand" id="brand"><img src="img/logo.png"><div>إبراهيم <span>تِك</span> | أدوات تقنية</div></div>
+<div class="abs chip" id="cnt"></div>
+
+<div class="sc" id="hook">
+  <div class="abs" id="h1" style="left:20px;right:20px;top:250px;text-align:center;font-size:40px;font-weight:900">عندك محل أو شركة؟ 👀</div>
+  <div class="abs card" id="h2" style="left:30px;right:30px;top:340px;padding:18px 10px;font-size:46px;font-weight:900;line-height:1.3">٧ أنظمة إكسل<br><span style="color:#7DFAA6">جاهزة لشغلك</span></div>
+  <div class="abs" id="h3" style="left:20px;right:20px;top:560px;text-align:center;font-size:24px;font-weight:700;color:#cfe6ff">أزرار جاهزة • داشبورد يتحدث لحاله<br>ملف إكسل لويندوز</div>
+  <div class="abs" id="h4" style="left:30px;right:30px;top:680px;display:flex;flex-wrap:wrap;justify-content:center;gap:8px"></div>
+</div>
+
+<div class="sc" id="prod">
+  <div class="abs pname" id="pn"></div>
+  <div class="abs ptag" id="pt"></div>
+  <div class="abs dash" id="dash"><img id="di"></div>
+  <div class="abs feats" id="feats"></div>
+  <div class="abs demo">البيانات في الصورة تجريبية</div>
+</div>
+
+<div class="sc" id="end">
+  <div class="abs" id="e0" style="left:0;right:0;top:220px;text-align:center"><img src="img/logo.png" style="width:150px;height:150px;border-radius:50%;background:#fff"></div>
+  <div class="abs card" id="e1" style="left:30px;right:30px;top:410px;padding:16px 10px;font-size:38px;font-weight:900;line-height:1.35">اختر نظام شغلك<br><span style="color:#7DFAA6">وابدأ اليوم</span></div>
+  <div class="abs" id="e2" style="left:20px;right:20px;top:590px;text-align:center;font-size:28px;font-weight:800">متجر إبراهيم تِك | أدوات تقنية</div>
+  <div class="abs chip" id="e3" style="left:110px;right:110px;top:660px;font-size:28px;border-color:#21C063">الرابط في البايو 👆</div>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const cl=x=>Math.max(0,Math.min(1,x)),E=x=>1-Math.pow(1-cl(x),3),k=(t,a,d=.35)=>E((t-a)/d);
+function st(el,o,y=0,s=1,x=0){el=typeof el==='string'?$(el):el;el.style.opacity=o;el.style.transform=`translate(${x}px,${y}px) scale(${s})`}
+function pop(el,t,a,d=.3){const p=k(t,a,d);st(el,p,0,.7+.3*p+.08*Math.sin(Math.PI*p))}
+function rise(el,t,a,d=.35){const p=k(t,a,d);st(el,p,(1-p)*40)}
+const P=[
+ ['09','المتجر الإلكتروني','طلباتك وإعلاناتك وربحك في مكان واحد',['متابعة حالة الطلب','صافي ربح كل طلب','نتائج الإعلانات','نسبة المرتجع']],
+ ['10','مشاريع المقاولات','اعرف ربح كل مشروع قبل ما ينتهي',['تكلفة كل مشروع','دفعات العملاء','يوميات العمال','تنبيه تجاوز الميزانية']],
+ ['01','ورشة صيانة السيارات','كل سيارات الورشة وفواتيرها في ملف واحد',['عميل بعدة سيارات','عدة خدمات في الأمر','فاتورة PDF برمز QR','موعد الصيانة القادمة']],
+ ['02','إدارة أسطول السيارات','اعرف وين سياراتك ومين عليه المخالفة',['تسجيل الرحلات','المخالفة على سائقها','تنبيه الوثائق والزيت','تكلفة كل سيارة']],
+ ['03','محل الجوالات','بيع ومخزون وصيانة من شاشة وحدة',['بيع عدة أصناف','تتبع رقم IMEI','فاتورة PDF برمز QR','تنبيه نقص المخزون']],
+ ['06','إدارة الإيجارات','دفعات كل مستأجر محسوبة بدون تعب',['جدول دفعات تلقائي','تمديد بضغطة','متابعة المتأخرات','كشف حساب المستأجر']],
+ ['08','المستودع والمخزون','رصيد كل صنف قدامك، وما يصير بالسالب',['وارد وصادر وتالف','يرفض الصرف الزايد','تنبيه إعادة الطلب','جرد وفروقات']]];
+$('h4').innerHTML=P.map(p=>`<span class="chip" style="font-size:17px;padding:3px 10px">${p[1]}</span>`).join('');
+const AR='١٢٣٤٥٦٧',H=4.2,SEG=4.6,T0=H,TEND=H+7*SEG;window.DUR=TEND+4.2;
+let cur=-1;
+function render(t){
+  ['hook','prod','end'].forEach(i=>$(i).style.opacity=0);$('cnt').style.opacity=0;
+  if(t<T0){$('hook').style.opacity=1;rise('h1',t,0.1);pop('h2',t,0.9);rise('h3',t,1.8);
+    document.querySelectorAll('#h4 .chip').forEach((c,i)=>pop(c,t,2.4+i*.12,.25));return}
+  if(t<TEND){const i=Math.floor((t-T0)/SEG),a=T0+i*SEG,lt=t-a,p=P[i];
+    if(cur!==i){cur=i;$('pn').textContent=p[1];$('pt').textContent=p[2];$('di').src=`img/${p[0]}.jpg`;
+      $('feats').innerHTML=p[3].map(f=>`<div class="chip">✓ ${f}</div>`).join('')}
+    $('prod').style.opacity=1;$('cnt').textContent=`${AR[i]} / ٧`;st('cnt',1);
+    const out=cl((lt-(SEG-.3))/.3); // exit fade
+    st('pn',k(lt,0,.3)*(1-out),(1-k(lt,0,.3))*-30);st('pt',k(lt,.15)*(1-out));
+    const dp=k(lt,.2,.45);st('dash',dp*(1-out),0,1,(1-dp)*500*(i%2?-1:1));
+    $('di').style.transform=`scale(${1+lt*0.035})`;
+    document.querySelectorAll('#feats .chip').forEach((c,j)=>{pop(c,lt,.9+j*.45,.28);c.style.opacity=+c.style.opacity*(1-out)});
+    return}
+  const lt=t-TEND;$('end').style.opacity=1;pop('e0',lt,0);pop('e1',lt,.5);rise('e2',lt,1);pop('e3',lt,1.5);
+}
+window.render=render;render(0.1);
+</script></body></html>
